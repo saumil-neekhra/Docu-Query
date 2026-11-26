@@ -1,7 +1,7 @@
 package com.docuquery.service;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.oauth2.jose.jws.JwsHeader;
+import org.springframework.security.oauth2.jwt.JwsHeader;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
@@ -35,4 +35,7 @@ public class JwtService {
                 JwtEncoderParameters.from(header, claims)
         ).getTokenValue();
     }
+
+//    JwsHeader defines how the token is signed, while JwtClaimsSet defines what information the token contains.
+//    JwsHeader represents the metadata of a signed JWT, particularly its signing algorithm. In our application, we use HS256 to sign tokens using a shared secret key.
 }
