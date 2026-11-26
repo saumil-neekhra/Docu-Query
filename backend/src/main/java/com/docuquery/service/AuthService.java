@@ -1,5 +1,7 @@
 package com.docuquery.service;
 
+import com.docuquery.dto.AuthResponse;
+import com.docuquery.dto.LoginRequest;
 import com.docuquery.dto.RegisterRequest;
 import com.docuquery.entity.UserEntity;
 import com.docuquery.repository.UserRepository;
@@ -18,6 +20,7 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     @Transactional
     public UserEntity register(RegisterRequest request) {
@@ -41,5 +44,39 @@ public class AuthService {
         );
 
         return userRepository.save(user);
+    }
+
+    public AuthResponse login(LoginRequest request) {
+
+        String email = request.email().trim().toLowerCase();
+
+        UserEntity user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED,
+                        "Invalid email or password"
+                ));
+
+        if (!passwordEncoder.matches(
+                request.password(),
+                user.getPasswordHash()
+        )) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Invalid email or password"
+            );
+        }
+
+        String token = jwtService.generateToken(
+                user.getId(),
+                user.getEmail()
+        );
+
+        return new AuthResponse(
+                token,
+                "Bearer",
+                1800,
+                user.getId(),
+                user.getEmail()
+        );
     }
 }

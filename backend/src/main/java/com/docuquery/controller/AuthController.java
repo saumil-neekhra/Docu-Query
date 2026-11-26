@@ -1,5 +1,7 @@
 package com.docuquery.controller;
 
+import com.docuquery.dto.AuthResponse;
+import com.docuquery.dto.LoginRequest;
 import com.docuquery.dto.RegisterRequest;
 import com.docuquery.entity.UserEntity;
 import com.docuquery.service.AuthService;
@@ -33,5 +35,12 @@ public class AuthController {
                         "userId", user.getId(),
                         "email", user.getEmail()
                 ));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> login(
+            @Valid @RequestBody LoginRequest request) {
+
+        return ResponseEntity.ok(authService.login(request));
     }
 }
