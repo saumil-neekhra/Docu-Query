@@ -18,7 +18,8 @@ public class DocumentRetrievalService {
 
         SearchRequest request = SearchRequest.builder()
                 .query(question)
-                .topK(5)
+                .topK(5)        // COSINE DISTANCE
+                .similarityThreshold(0.60)      // For Improving Response Quality
                 .filterExpression("documentId == " + documentId)
                 .build();
 
