@@ -21,7 +21,7 @@ public class JwtService {
         Instant now = Instant.now();
         Instant expiry = now.plusSeconds(1800); // 30 minutes
 
-        JwtClaimsSet claims = JwtClaimsSet.builder()
+        JwtClaimsSet claims = JwtClaimsSet.builder()      // Payload
                 .issuer("docuquery")
                 .subject(userId.toString())
                 .issuedAt(now)
@@ -29,13 +29,14 @@ public class JwtService {
                 .claim("email", email)
                 .build();
 
-        JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
+        JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();   // Header
 
-        return jwtEncoder.encode(
+        return jwtEncoder.encode(       // Secert-Key Already Configured in JwtConfig
                 JwtEncoderParameters.from(header, claims)
-        ).getTokenValue();
+        ).getTokenValue();    // return Jwt Token in String
     }
 
 //    JwsHeader defines how the token is signed, while JwtClaimsSet defines what information the token contains.
-//    JwsHeader represents the metadata of a signed JWT, particularly its signing algorithm. In our application, we use HS256 to sign tokens using a shared secret key.
+//    JwsHeader represents the metadata of a signed JWT, particularly its signing algorithm.
+//    In our application, we use HS256 to sign tokens using a shared secret key.
 }

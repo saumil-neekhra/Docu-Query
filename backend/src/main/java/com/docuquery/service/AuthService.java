@@ -29,7 +29,7 @@ public class AuthService {
 
         if (userRepository.existsByEmail(email)) {
             throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
+                    HttpStatus.CONFLICT,   // 409 Resource already exist
                     "Email is already registered"
             );
         }
