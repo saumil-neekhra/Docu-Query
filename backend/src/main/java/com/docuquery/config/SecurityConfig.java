@@ -22,7 +22,14 @@ public class SecurityConfig {
             HttpSecurity http) throws Exception {
 
         http
+                // Appropriate for this stateless Bearer-token API.
                 .csrf(csrf -> csrf.disable())
+
+                // We authenticate using JWT, not browser login mechanisms.
+                .formLogin(form -> form.disable())
+                .httpBasic(basic -> basic.disable())
+
+                .requestCache(cache -> cache.disable())
 
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(
@@ -32,7 +39,10 @@ public class SecurityConfig {
                 )
 
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers(
+                                "/api/auth/register",
+                                "/api/auth/login"
+                        ).permitAll()
                         .anyRequest().authenticated()
                 )
 

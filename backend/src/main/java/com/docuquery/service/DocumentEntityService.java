@@ -16,9 +16,15 @@ public class DocumentEntityService {
     private final DocumentRepository documentRepository;
     private final VectorStore vectorStore;
 
+    // Delete embeddings belonging to one document.
+    public void deleteDocumentVectors(Long documentId) {
+        vectorStore.delete("documentId == " + documentId);
+    }
+
     @Transactional
-    public void deleteDocument(Long documentId){
-        DocumentEntity document = documentRepository.findById(documentId)
+    public void deleteDocument(Long documentId,Long userId){
+        DocumentEntity document = documentRepository
+                .findByIdAndOwner_Id(documentId, userId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Document not found"
@@ -26,7 +32,8 @@ public class DocumentEntityService {
 
         // Delete all chunks belonging to this document.
         // Spring AI supports deleting vector records using metadata filter expressions.
-        vectorStore.delete("documentId == " + documentId);
+        deleteDocumentVectors(documentId);
+//        or use this -> vectorStore.delete("documentId == " + documentId);
 
         // Delete document metadata.
         documentRepository.delete(document);

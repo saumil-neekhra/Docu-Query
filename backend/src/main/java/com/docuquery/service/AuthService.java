@@ -14,6 +14,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.nio.charset.StandardCharsets;
+
 @Service
 @RequiredArgsConstructor
 public class AuthService {
@@ -50,6 +52,14 @@ public class AuthService {
 
         String email = request.email().trim().toLowerCase();
 
+        // Avoid passing an oversized password to BCrypt.
+        if (request.password().getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Invalid email or password"
+            );
+        }
+
         UserEntity user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED,
@@ -78,5 +88,17 @@ public class AuthService {
                 user.getId(),
                 user.getEmail()
         );
+    }
+
+    private void validateBcryptPasswordLength(String password) {
+
+        int byteLength = password.getBytes(StandardCharsets.UTF_8).length;
+
+        if (byteLength > 72) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Password must not exceed 72 UTF-8 bytes"
+            );
+        }
     }
 }

@@ -1,0 +1,16 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080//api/documents/qa/5
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"question\": \"Who was responsible for the rebellion?\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0bem}}"
+order: 7000
