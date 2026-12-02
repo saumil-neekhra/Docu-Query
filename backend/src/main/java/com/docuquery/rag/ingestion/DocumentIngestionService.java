@@ -38,10 +38,15 @@ public class DocumentIngestionService {
 
         List<Document> chunks = splitter.apply(documents);
 
-//        3. Add metadata
-        for(Document chunk : chunks){
-            chunk.getMetadata().put("documentId",documentId);
-            chunk.getMetadata().put("filename",file.getOriginalFilename());
+//       Add metadata to every chunk
+        for (int i = 0; i < chunks.size(); i++) {
+            Document chunk = chunks.get(i);
+            chunk.getMetadata().put("documentId", documentId);
+            chunk.getMetadata().put(
+                    "filename",
+                    file.getOriginalFilename()
+            );
+            chunk.getMetadata().put("chunk_index", i);
         }
 
         vectorStore.add(chunks);

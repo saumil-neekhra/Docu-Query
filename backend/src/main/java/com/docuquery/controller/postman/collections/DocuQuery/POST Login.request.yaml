@@ -1,0 +1,16 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/auth/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"test1@example.com\",\r
+
+    \  \"password\": \"Password123\"\r
+
+    }"
+auth:
+  type: noauth
+order: 2000

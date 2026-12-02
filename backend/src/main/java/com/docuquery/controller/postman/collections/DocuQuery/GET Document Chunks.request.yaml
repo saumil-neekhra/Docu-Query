@@ -1,0 +1,13 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/documents/11?question=What is the main objective of this document?
+method: GET
+queryParams:
+  - key: question
+    value: What is the main objective of this document?
+    disabled: false
+    description: ""
+body:
+  type: formdata
+  content: []
+order: 5000
